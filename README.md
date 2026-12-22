@@ -1,4 +1,4 @@
-# How Evaluation Choices Shape Language Model Results
+# More Correct Responses, Fewer Prompts Covered
 
 <!-- BEGIN post-training -->
 On IFEval, on-policy distillation (OPD) scored higher at pass@1 and pass@2 than supervised fine-tuning (SFT). At four draws, OPD covered **417/541** prompts and SFT covered **418/541**, even though OPD produced **1,487** successful responses versus **1,467** for SFT from 2,164 attempts each. On MATH-500, OPD scored higher at all three sampling budgets. I trained both Qwen3-1.7B LoRA adapters on the same 160 math problems using the course framework. Supervision and update budgets differed, so these results apply to the two configurations tested.
