@@ -1,0 +1,273 @@
+{
+  "type": "measured_aggregates",
+  "provenance": {
+    "recorded_validation": "part_i.runs[].validation_nll contains the recorded validation NLL observations.",
+    "training_log_summary": "part_iii.groups_by_reward_ones and part_iii.same_reward_checks were summarized after training from recorded step-level scalars.",
+    "reconstructed_subset_counts": "The subsets.successes integers in Part II and Part III were uniquely reconstructed from high-precision rates using fixed combinatorial denominators and cross-checked against a second aggregate record.",
+    "synthetic_example": "examples/synthetic_coverage.py"
+  },
+  "part_ii": {
+    "MATH-500": {
+      "SFT": {
+        "questions": 500,
+        "draws": 4,
+        "subsets": {
+          "1": {
+            "successes": 1473,
+            "total": 2000
+          },
+          "2": {
+            "successes": 2450,
+            "total": 3000
+          },
+          "4": {
+            "successes": 437,
+            "total": 500
+          }
+        }
+      },
+      "OPD": {
+        "questions": 500,
+        "draws": 4,
+        "subsets": {
+          "1": {
+            "successes": 1528,
+            "total": 2000
+          },
+          "2": {
+            "successes": 2522,
+            "total": 3000
+          },
+          "4": {
+            "successes": 446,
+            "total": 500
+          }
+        }
+      }
+    },
+    "IFEval": {
+      "SFT": {
+        "questions": 541,
+        "draws": 4,
+        "subsets": {
+          "1": {
+            "successes": 1467,
+            "total": 2164
+          },
+          "2": {
+            "successes": 2382,
+            "total": 3246
+          },
+          "4": {
+            "successes": 418,
+            "total": 541
+          }
+        }
+      },
+      "OPD": {
+        "questions": 541,
+        "draws": 4,
+        "subsets": {
+          "1": {
+            "successes": 1487,
+            "total": 2164
+          },
+          "2": {
+            "successes": 2404,
+            "total": 3246
+          },
+          "4": {
+            "successes": 417,
+            "total": 541
+          }
+        }
+      }
+    }
+  },
+  "part_iii": {
+    "training_seconds": 4680,
+    "groups_by_reward_ones": [
+      22,
+      10,
+      15,
+      31,
+      50
+    ],
+    "same_reward_checks": {
+      "zero_advantages": 72,
+      "zero_policy_loss": 72,
+      "nonzero_kl_loss": 69,
+      "positive_gradient_norm": 69,
+      "both": 69
+    },
+    "evaluation": {
+      "MATH-500": {
+        "questions": 500,
+        "draws": 8,
+        "subsets": {
+          "1": {
+            "successes": 3502,
+            "total": 4000
+          },
+          "4": {
+            "successes": 32419,
+            "total": 35000
+          },
+          "8": {
+            "successes": 470,
+            "total": 500
+          }
+        }
+      },
+      "AIME": {
+        "questions": 90,
+        "draws": 8,
+        "subsets": {
+          "1": {
+            "successes": 223,
+            "total": 720
+          },
+          "4": {
+            "successes": 2659,
+            "total": 6300
+          },
+          "8": {
+            "successes": 42,
+            "total": 90
+          }
+        }
+      }
+    },
+    "generation": {
+      "MATH-500": {
+        "draw0_tokens": 634890,
+        "draw0_seconds": "243.25065467399963",
+        "draw0_to_7_seconds": "1927.37995754899838"
+      },
+      "AIME": {
+        "draw0_tokens": 320559,
+        "draw0_seconds": "196.50387654399855",
+        "draw0_to_7_seconds": "1582.642713237993116"
+      }
+    }
+  },
+  "part_i": {
+    "steps": [
+      0,
+      500,
+      1000,
+      1500,
+      2000,
+      2500,
+      3000,
+      3500,
+      4000,
+      4500,
+      5000
+    ],
+    "runs": [
+      {
+        "optimizer": "AdamW",
+        "peak_lr": "0.0003",
+        "validation_nll": [
+          "4.335069894790649",
+          "1.6773169338703156",
+          "1.558730810880661",
+          "1.8628417402505875",
+          "2.430302709341049",
+          "2.887183517217636",
+          "3.2838427424430847",
+          "3.4823786318302155",
+          "3.7113019824028015",
+          "3.8681206703186035",
+          "3.982115715742111"
+        ]
+      },
+      {
+        "optimizer": "AdamW",
+        "peak_lr": "0.00015",
+        "validation_nll": [
+          "4.335069894790649",
+          "1.7084757834672928",
+          "1.5480045080184937",
+          "1.6851579397916794",
+          "2.1085221469402313",
+          "2.610874265432358",
+          "3.0276015996932983",
+          "3.3088309466838837",
+          "3.5444085597991943",
+          "3.690298020839691",
+          "3.778662860393524"
+        ]
+      },
+      {
+        "optimizer": "Muon",
+        "peak_lr": "0.01",
+        "validation_nll": [
+          "4.335069894790649",
+          "1.545063316822052",
+          "1.8930614292621613",
+          "2.349680483341217",
+          "2.7005198895931244",
+          "3.014039069414139",
+          "3.320135712623596",
+          "3.606379061937332",
+          "3.782866418361664",
+          "3.954745441675186",
+          "4.0771823823452"
+        ]
+      },
+      {
+        "optimizer": "Muon",
+        "peak_lr": "0.005",
+        "validation_nll": [
+          "4.335069894790649",
+          "1.553348869085312",
+          "2.0507993400096893",
+          "2.6305864453315735",
+          "2.9657276570796967",
+          "3.237847089767456",
+          "3.4970686435699463",
+          "3.7053547501564026",
+          "3.8965314626693726",
+          "4.0448044538497925",
+          "4.159568190574646"
+        ]
+      },
+      {
+        "optimizer": "SGDM",
+        "peak_lr": "0.1",
+        "validation_nll": [
+          "4.335069894790649",
+          "2.1407206654548645",
+          "1.748946338891983",
+          "1.6038295775651932",
+          "1.5431523323059082",
+          "1.515989527106285",
+          "1.51820869743824",
+          "1.5478235334157944",
+          "1.5840850323438644",
+          "1.6248420774936676",
+          "1.6634974628686905"
+        ]
+      },
+      {
+        "optimizer": "SGDM",
+        "peak_lr": "0.05",
+        "validation_nll": [
+          "4.33506715297699",
+          "2.235312730073929",
+          "1.8828912526369095",
+          "1.6991038024425507",
+          "1.608617976307869",
+          "1.5639042258262634",
+          "1.5417377948760986",
+          "1.530217319726944",
+          "1.5264288038015366",
+          "1.5320022404193878",
+          "1.5342926532030106"
+        ]
+      }
+    ]
+  }
+}
